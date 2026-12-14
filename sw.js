@@ -1,5 +1,5 @@
 // Change VERSION for each published shell update. No personal data is cached here.
-const VERSION='2026-12-14-lightguard3';
+const VERSION='2026-12-14-dark-reading4';
 const PREFIX='english-atlas-shell:'+self.registration.scope+':';
 const CACHE=PREFIX+VERSION;
 const urls=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'].map(p=>new URL(p,self.registration.scope).href);

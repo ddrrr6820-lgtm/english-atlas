@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
-<meta charset="UTF-8"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f6f5ef">
+<meta charset="UTF-8"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#252b32">
 <title>English Atlas · 个人英语图谱</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
@@ -76,6 +76,25 @@
 /* Opt out of browser auto-darkening; app themes use explicit CSS colors. */
 :root,:root[data-theme=dark],:root[data-theme=sepia]{color-scheme:only light}
 #atlas,.scene-stage,.scene-stage img,.editor img{color-scheme:only light}
+
+/* Dark reading palette, independent of browser auto-darkening. */
+:root[data-theme=dark]{--bg:#1b2026;--paper:#252b32;--ink:#e9edf0;--muted:#aebbbd;--line:#414b53;--accent:#39876f;--accent2:#344c46;--shadow:none}
+#atlas{background:#252b32}
+.atlas-stage,:root[data-theme=dark] .atlas-stage{background:#252b32;border-color:#414b53}
+#atlas .label-link text{fill:#e9edf0}
+#atlas .label-link path{stroke:#879b99}
+#atlas .label-link circle{fill:#879b99}
+#atlas .label-link.selected text,#atlas .label-link:hover text{fill:#a1e3c9}
+#atlas .label-link.selected path{stroke:#79c9ad}
+:root[data-theme=dark] :is(.search,.note-meta span,.empty,.node,.toolbar button,.toolbar select,.image-box button,.node-foot .child-add,input:not([type=color]),select,textarea,dialog){background:var(--paper);color:var(--ink);border-color:var(--line)}
+:root[data-theme=dark] :is(button:hover,.node-top button:hover,.editor:focus){background:#35414a;color:var(--ink)}
+:root[data-theme=dark] :is(.chip.selected,.seg button[aria-pressed=true]){background:#344c46;color:#b4e5d2;border-color:#668c7e}
+:root[data-theme=dark] :is(.node,.map-label)[data-color=yellow]{background:#51462d;border-color:#927c45;color:#f1e3b4}
+:root[data-theme=dark] :is(.node,.map-label)[data-color=green]{background:#304b3e;border-color:#608b71;color:#d4efdc}
+:root[data-theme=dark] :is(.node,.map-label)[data-color=blue]{background:#303f54;border-color:#647f9e;color:#dbe8fa}
+:root[data-theme=dark] :is(.node,.map-label)[data-color=pink]{background:#513743;border-color:#93687e;color:#f5dce6}
+:root[data-theme=dark] .toolbar button.hl{background:#51462d;color:#f1e3b4}
+:root[data-theme=dark] .editor mark{color:#252b32}
 </style></head>
 <body>
 <header class="topbar"><div class="brand"><div class="mark" aria-hidden="true">✳</div><div><h1>English Atlas <span style="font-weight:400;color:#84968b">/</span> 人体英语图谱</h1><small>YOUR PERSONAL VISUAL VOCABULARY LIBRARY</small></div></div><div class="top-actions"><button id="libraryBtn">知识管理</button><button id="globalSearchBtn">⌕ 全局搜索</button><button id="themeBtn">◐ 主题</button><button id="pwaSettings" aria-label="应用与存储">应用与存储</button><span id="networkStatus" class="status" role="status"></span><span id="saveStatus" class="status" role="status">正在读取…</span><button id="exportBtn">↓ 导出完整图谱</button><button id="importBtn">↑ 导入图谱</button><input id="importFile" type="file" accept=".json,application/json"></div></header>
@@ -260,7 +279,7 @@ let svg=[],coords={};const P=(d,fill='#ead2bd',stroke='#a78370',sw=1.25,extra=''
 const plain=s=>svg.push(s);function region(id,x,y,shapes){if(!coords[id])coords[id]=[x,y];const p=parts().find(x=>x.id===id);if(!p){plain(shapes);return}svg.push(`<g class="body-part${state.part===id?' selected':''}${data.notes[key(id)]?.length?' noted':''}" data-part="${id}" role="button" tabindex="0" aria-label="${esc(p.en)} ${esc(p.cn)}"><title>${esc(p.en)} · ${esc(p.cn)}</title>${shapes}</g>`)}
 const hot=(x,y,rx,ry)=>E(x,y,rx,ry,'transparent','transparent',1,'class="hot"');const feature='class="feature"';
 function body(interactive=true){const f=state.sex==='female',b=state.view==='back'&&state.mode!=='internal',skin=state.mode==='internal'?'#efe4d8':'url(#bodySkin)',edge='#a78370';const R=(id,x,y,s)=>interactive?region(id,x,y,s):plain(s);const shoulder=f?190:178,hip=f?192:201,waist=f?211:205;
-plain('<defs><linearGradient id="bodySkin" x1="0" x2="1" y1="0" y2=".12"><stop stop-color="#f3d7bd"/><stop offset=".47" stop-color="#fff0df"/><stop offset="1" stop-color="#f6ddc8"/></linearGradient></defs>');
+plain('<defs><linearGradient id="bodySkin" x1="0" x2="1" y1="0" y2=".12"><stop stop-color="#e3d9cd"/><stop offset=".47" stop-color="#f3ede4"/><stop offset="1" stop-color="#eae0d5"/></linearGradient></defs>');
 plain(`<ellipse cx="240" cy="656" rx="83" ry="9" fill="#d3dcd0" opacity=".5"/>`);
 if(f)R('hair',205,77,P('M199 86 Q191 25 240 23 Q289 25 283 91 L292 143 Q272 157 258 132 L219 132 Q198 155 187 139 Z','#99745b','#795e4b',1.5));
 // legs and feet, mirrored with explicit shapes
@@ -389,7 +408,7 @@ $('#tree').addEventListener('click',e=>{if(e.target.closest('[data-map=fold]'))p
 const priorAttach=attachImages;attachImages=async function(files,k,id){if(k===key())pushHistory();return priorAttach(files,k,id)};
 $('#fullMap').onclick=()=>{const b=document.body.classList.toggle('fullscreen-map');$('#fullMap').textContent=b?'退出全屏':'⛶ 全屏'};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!editing&&$('#modal').hidden&&document.body.classList.contains('fullscreen-map')){$('#fullMap').click()}});
-let theme='light';try{theme=localStorage.getItem('atlas-theme')||'light'}catch{};document.documentElement.dataset.theme=theme;
+let theme='dark';try{if(localStorage.getItem('atlas-dark-default-v1'))theme=localStorage.getItem('atlas-theme')||'dark';else{localStorage.setItem('atlas-theme','dark');localStorage.setItem('atlas-dark-default-v1','1')}}catch{};document.documentElement.dataset.theme=theme;
 $('#themeBtn').onclick=()=>{theme=['light','dark','sepia'][(['light','dark','sepia'].indexOf(theme)+1)%3];document.documentElement.dataset.theme=theme;try{localStorage.setItem('atlas-theme',theme)}catch{};toast({light:'浅色',dark:'深色',sepia:'护眼'}[theme]+'主题')};
 const splitter=$('#splitter');let resizeId=null;function resizeWidth(p){document.querySelector('.layout').style.setProperty('--atlas-width',Math.min(60,Math.max(28,p))+'%')};splitter.onpointerdown=e=>{resizeId=e.pointerId;splitter.setPointerCapture(e.pointerId)};splitter.onpointermove=e=>{if(resizeId!==e.pointerId)return;const b=document.querySelector('.layout').getBoundingClientRect();resizeWidth((e.clientX-b.left)/b.width*100)};splitter.onpointerup=splitter.onpointercancel=()=>resizeId=null;splitter.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const b=document.querySelector('.layout').getBoundingClientRect();resizeWidth((splitter.getBoundingClientRect().left-b.left)/b.width*100+(e.key==='ArrowLeft'?-2:2))};
 const canvas=$('#tree');const points=new Map();let pan=null,pinch=null,dragged=false;function distance(){const [a,b]=points.values();return Math.hypot(a.x-b.x,a.y-b.y)};
@@ -753,7 +772,7 @@ function relatedDetail(){if(state.scene)return null;const list=Object.values(det
 function updateDetailQuick(){const d=relatedDetail(),b=$('#detailQuick');b.hidden=!!currentDetail()||!d||state.mode==='external'&&state.layer!=='body';if(d)b.textContent='⌕ '+d.cn}
 $('#detailQuick').onclick=()=>{const d=relatedDetail();if(d)openDetail(d.id)};
 $('#detailBack').onclick=closeDetail;$('#detailSelect').onchange=e=>e.target.value?openDetail(e.target.value):closeDetail();
-function drawDetail(d){svg=[];coords={};plain('<defs><linearGradient id="detailSkin" x1="0" x2="1" y1="0" y2=".2"><stop stop-color="#efcbb0"/><stop offset=".46" stop-color="#ffebd8"/><stop offset="1" stop-color="#f4d5bd"/></linearGradient></defs>');d.draw();const visible=detailParts(d).filter(p=>coords[p.id]);const left=[],right=[];for(const p of visible){const [x,y]=coords[p.id];(left.length<=right.length?(x<=245||right.length>left.length?left:right):(x>245||left.length>right.length?right:left)).push(p)}for(const [side,items] of [['left',left],['right',right]]){items.sort((a,b)=>coords[a.id][1]-coords[b.id][1]);const step=items.length>1?Math.min(38,410/(items.length-1)):0;items.forEach((p,i)=>{const [x0,y0]=coords[p.id],l=side==='left',x=l?7:473,yy=items.length===1?240:43+i*step;plain(`<g class="label-link${state.part===p.id?' selected':''}" data-part="${p.id}" role="button" tabindex="0" aria-label="${esc(p.en)} ${esc(p.cn)}"><title>${esc(p.cn)}</title><path d="M${x0} ${y0} L${l?114:366} ${yy} H${l?107:373}"/><circle cx="${x0}" cy="${y0}" r="2"/><rect x="${l?1:371}" y="${yy-12}" width="108" height="24" rx="4" fill="transparent"/><text x="${x}" y="${yy+4}" text-anchor="${l?'start':'end'}">${esc(p.en)}${data.notes[key(p.id)]?.length?' •':''}</text></g>`)})}$('#atlas').innerHTML=svg.join('');}
+function drawDetail(d){svg=[];coords={};plain('<defs><linearGradient id="detailSkin" x1="0" x2="1" y1="0" y2=".2"><stop stop-color="#e3d9cd"/><stop offset=".46" stop-color="#f3ede4"/><stop offset="1" stop-color="#eae0d5"/></linearGradient></defs>');d.draw();const visible=detailParts(d).filter(p=>coords[p.id]);const left=[],right=[];for(const p of visible){const [x,y]=coords[p.id];(left.length<=right.length?(x<=245||right.length>left.length?left:right):(x>245||left.length>right.length?right:left)).push(p)}for(const [side,items] of [['left',left],['right',right]]){items.sort((a,b)=>coords[a.id][1]-coords[b.id][1]);const step=items.length>1?Math.min(38,410/(items.length-1)):0;items.forEach((p,i)=>{const [x0,y0]=coords[p.id],l=side==='left',x=l?7:473,yy=items.length===1?240:43+i*step;plain(`<g class="label-link${state.part===p.id?' selected':''}" data-part="${p.id}" role="button" tabindex="0" aria-label="${esc(p.en)} ${esc(p.cn)}"><title>${esc(p.cn)}</title><path d="M${x0} ${y0} L${l?114:366} ${yy} H${l?107:373}"/><circle cx="${x0}" cy="${y0}" r="2"/><rect x="${l?1:371}" y="${yy-12}" width="108" height="24" rx="4" fill="transparent"/><text x="${x}" y="${yy+4}" text-anchor="${l?'start':'end'}">${esc(p.en)}${data.notes[key(p.id)]?.length?' •':''}</text></g>`)})}$('#atlas').innerHTML=svg.join('');}
 const preDetailDraw=drawAtlas;drawAtlas=function(){const d=currentDetail(),a=$('#atlas');a.classList.toggle('detail-atlas',!!d);a.setAttribute('viewBox',d?'0 0 480 470':'0 0 480 700');if(d)drawDetail(d);else preDetailDraw();updateDetailQuick();};
 const preDetailControls=renderControls;renderControls=function(){preDetailControls();const d=currentDetail();detailBar.hidden=!!state.scene||state.mode==='external'&&state.layer!=='body';$('#detailBack').hidden=!d;const opts=Object.values(detailGroups).filter(g=>g.mode===state.mode);$('#detailSelect').innerHTML='<option value="">全身图 · Full body</option>'+opts.map(g=>`<option value="${g.id}">${g.en} · ${g.cn}</option>`).join('');$('#detailSelect').value=d?.id||'';if(d){$('.atlas-header .section-title').textContent=d.en+' · '+d.cn;$('.stage-hint').textContent='局部示意图 · 点击英文标签或部位编辑笔记';$('.catalog-top strong').textContent='局部索引 · Detail index';}};
 const preDetailCatalog=renderCatalog;renderCatalog=function(){preDetailCatalog();const d=currentDetail();if(!d)return;const q=$('#search').value.trim().toLowerCase(),all=detailParts(d),shown=all.filter(p=>(p.en+' '+p.cn).toLowerCase().includes(q));$('#partCount').textContent=`${shown.length} / ${all.length} 个部位`;$('#partList').innerHTML='<div class="chips">'+shown.map(p=>`<button class="chip${state.part===p.id?' selected':''}" data-part="${p.id}" title="${esc(p.cn)}" aria-pressed="${state.part===p.id}">${esc(p.en)}${data.notes[key(p.id)]?.length?' ●':''}</button>`).join('')+'</div>';};
